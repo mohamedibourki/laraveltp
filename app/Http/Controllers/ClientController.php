@@ -13,7 +13,8 @@ class ClientController extends Controller
      */
     public function index()
     {
-        //
+        $clients = Client::orderBy('name')->paginate(15);
+        return view('clients.index', compact('clients'));
     }
 
     /**
@@ -21,7 +22,7 @@ class ClientController extends Controller
      */
     public function create()
     {
-        //
+        return view('clients.create');
     }
 
     /**
@@ -29,7 +30,11 @@ class ClientController extends Controller
      */
     public function store(StoreClientRequest $request)
     {
-        //
+        $data = $request->validated();
+        $client = Client::create($data);
+
+        return redirect()->route('clients.show', $client)
+                         ->with('success', 'Client created successfully.');
     }
 
     /**
@@ -37,7 +42,7 @@ class ClientController extends Controller
      */
     public function show(Client $client)
     {
-        //
+        return view('clients.show', compact('client'));
     }
 
     /**
@@ -45,7 +50,7 @@ class ClientController extends Controller
      */
     public function edit(Client $client)
     {
-        //
+        return view('clients.edit', compact('client'));
     }
 
     /**
@@ -53,7 +58,10 @@ class ClientController extends Controller
      */
     public function update(UpdateClientRequest $request, Client $client)
     {
-        //
+        $client->update($request->validated());
+
+        return redirect()->route('clients.show', $client)
+                         ->with('success', 'Client updated successfully.');
     }
 
     /**
@@ -61,6 +69,8 @@ class ClientController extends Controller
      */
     public function destroy(Client $client)
     {
-        //
-    }
-}
+        $client->delete();
+
+        return redirect()->route('clients.index')
+                         ->with('success', 'Client deleted.');
+    }}

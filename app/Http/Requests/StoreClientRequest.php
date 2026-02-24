@@ -11,7 +11,8 @@ class StoreClientRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        // any visitor may create a client for now
+        return true;
     }
 
     /**
@@ -22,7 +23,10 @@ class StoreClientRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'name'    => ['required','string','max:255'],
+            'email'   => ['required','email','max:255','unique:clients,email'],
+            'phone'   => ['nullable','string','max:50'],
+            'address' => ['nullable','string'],
         ];
     }
 }

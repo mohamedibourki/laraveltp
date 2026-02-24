@@ -11,7 +11,8 @@ class UpdateClientRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        // allow any authenticated user for now
+        return true;
     }
 
     /**
@@ -21,8 +22,14 @@ class UpdateClientRequest extends FormRequest
      */
     public function rules(): array
     {
+        // ignore the current record when checking unique email
+        $clientId = $this->route('client')?->id;
+
         return [
-            //
+            'name'    => ['required','string','max:255'],
+            'email'   => ['required','email','max:255','unique:clients,email'.($clientId ? ",$clientId" : '')],
+            'phone'   => ['nullable','string','max:50'],
+            'address' => ['nullable','string'],
         ];
     }
 }
